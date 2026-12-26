@@ -2452,7 +2452,7 @@ app.post('/api/gov/me', async (req, res) => {
     active: found.active,
     org: publicOrg(found.org),
     projects: found.active
-      ? Array.from(govProjects.values()).filter(p => p.orgId === found.org.id).map(govProjectView)
+      ? Array.from(govProjects.values()).filter(p => p.orgId === found.org.id).map(p => Object.assign(govProjectView(p), { funding: fundingInfo(p) }))
       : []
   });
 });
